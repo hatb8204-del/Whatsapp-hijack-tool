@@ -1,0 +1,59 @@
+import time
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+
+# ----------------------------------------
+# WhatsApp Web Automation Demo
+# Educational Example Only
+# ----------------------------------------
+
+# Website URL
+WHATSAPP_WEB_URL = "https://web.whatsapp.com/"
+
+# Contact name saved in your WhatsApp
+CONTACT_NAME = "Friend"
+
+# Message to send
+MESSAGE = "Hello! This is a Selenium automation practice test."
+
+# ----------------------------------------
+# Start Chrome Browser
+# ----------------------------------------
+driver = webdriver.Chrome()
+
+# Open WhatsApp Web
+driver.get(WHATSAPP_WEB_URL)
+
+print("Please scan the QR code to continue...")
+time.sleep(15)
+
+# ----------------------------------------
+# Open Chat
+# ----------------------------------------
+chat = driver.find_element(
+    By.XPATH,
+    f'//span[@title="{CONTACT_NAME}"]'
+)
+
+chat.click()
+
+# ----------------------------------------
+# Locate Message Box
+# ----------------------------------------
+message_box = driver.find_element(
+    By.XPATH,
+    '//div[@contenteditable="true"]'
+)
+
+# Type and send message
+message_box.send_keys(MESSAGE)
+message_box.send_keys(Keys.ENTER)
+
+print("Message sent successfully!")
+
+# Wait before closing
+time.sleep(5)
+
+# Close browser
+driver.quit()
